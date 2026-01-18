@@ -53,7 +53,7 @@ namespace FruitShopBackend.Controllers
                 )
             })
             .OrderBy(x => x.Distance) // Sắp xếp từ giống nhất -> khác nhất
-            .Take(5) // Lấy 5 món
+            .Take(3) // Lấy 3 món
             .Select(x => x.Product)
             .ToList();
 

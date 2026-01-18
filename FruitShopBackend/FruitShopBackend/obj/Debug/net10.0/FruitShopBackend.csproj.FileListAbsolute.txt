@@ -123,3 +123,4 @@
 /Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/obj/Debug/net10.0/FruitShopBackend.pdb
 /Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/obj/Debug/net10.0/FruitShopBackend.genruntimeconfig.cache
 /Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/obj/Debug/net10.0/ref/FruitShopBackend.dll
+/Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/obj/Debug/net10.0/FruitShopBackend.sourcelink.json

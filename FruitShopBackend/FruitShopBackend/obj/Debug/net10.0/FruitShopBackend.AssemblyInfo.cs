@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FruitShopBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+150e83b773a43bcc7dde061d8832685765c836e7")]
 [assembly: System.Reflection.AssemblyProductAttribute("FruitShopBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FruitShopBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

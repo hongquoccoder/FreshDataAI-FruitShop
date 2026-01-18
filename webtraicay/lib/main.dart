@@ -28,10 +28,10 @@ class TestScreen extends StatelessWidget {
     // Nếu fen đã chạy lệnh SQL insert mẫu tui đưa, thì ID 2 là Xoài Cát
     final sampleFruit = Fruit(
       id: 1,
-      name: 'Xoài Cát Hòa Lộc',
-      price: 80000,
+      name: 'Yellow Peach',
+      price: 20000,
       imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Autumn_Red_peaches.jpg/640px-Autumn_Red_peaches.jpg',
     );
 
     // Mở ngay màn hình chi tiết để test tính năng Gợi ý
