@@ -1,0 +1,6 @@
+@FruitShopBackend_HostAddress = http://localhost:5126
+
+GET {{FruitShopBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
