@@ -2626,11 +2626,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/FruitShopBackend.csproj",
+      "projectUniqueName": "/Users/tranbaonguyen/Doan/FruitShopBackend/FruitShopBackend/FruitShopBackend.csproj",
       "projectName": "FruitShopBackend",
-      "projectPath": "/Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/FruitShopBackend.csproj",
+      "projectPath": "/Users/tranbaonguyen/Doan/FruitShopBackend/FruitShopBackend/FruitShopBackend.csproj",
       "packagesPath": "/Users/tranbaonguyen/.nuget/packages/",
-      "outputPath": "/Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/obj/",
+      "outputPath": "/Users/tranbaonguyen/Doan/FruitShopBackend/FruitShopBackend/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/tranbaonguyen/.nuget/NuGet/NuGet.Config"

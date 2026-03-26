@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "oITYhx+FTXs=",
+  "dgSpecHash": "rkorG4SnD6s=",
   "success": true,
-  "projectFilePath": "/Users/tranbaonguyen/Đồ án/FruitShopBackend/FruitShopBackend/FruitShopBackend.csproj",
+  "projectFilePath": "/Users/tranbaonguyen/Doan/FruitShopBackend/FruitShopBackend/FruitShopBackend.csproj",
   "expectedPackageFiles": [
     "/Users/tranbaonguyen/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/tranbaonguyen/.nuget/packages/microsoft.aspnetcore.openapi/10.0.1/microsoft.aspnetcore.openapi.10.0.1.nupkg.sha512",

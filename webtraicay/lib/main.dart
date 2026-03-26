@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'fruit.dart'; // <--- Sửa dòng này (Bỏ đoạn package:webtraicay... đi)
-import 'Model/product_detail_screen.dart';
+import 'package:webtraicay/Model/product_detail_screen.dart';
+import 'fruit.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,6 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Fruit Shop',
       theme: ThemeData(primarySwatch: Colors.green),
       home: const TestScreen(),
@@ -24,17 +25,16 @@ class TestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Giả lập dữ liệu 1 trái cây đang xem (Ví dụ: Xoài Cát - ID phải khớp với DB)
-    // Nếu fen đã chạy lệnh SQL insert mẫu tui đưa, thì ID 2 là Xoài Cát
+    // Lấy đúng data tiếng Việt mình đã chốt
     final sampleFruit = Fruit(
-      id: 1,
-      name: 'Yellow Peach',
-      price: 20000,
-      imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Autumn_Red_peaches.jpg/640px-Autumn_Red_peaches.jpg',
+      id: 15,
+      name: 'Đào',
+      price: 45000,
+      imageUrl: 'https://cdn.pixabay.com/photo/2016/08/11/08/43/nectarines-1585040_1280.jpg', // Có thể tự thay link ảnh
+      tasteProfile: 'Ngọt',
+      season: 'Hạ',
     );
 
-    // Mở ngay màn hình chi tiết để test tính năng Gợi ý
     return ProductDetailScreen(currentFruit: sampleFruit);
   }
 }
