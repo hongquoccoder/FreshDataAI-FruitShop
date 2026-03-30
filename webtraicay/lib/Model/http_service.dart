@@ -3,32 +3,43 @@ import 'package:http/http.dart' as http;
 import 'package:webtraicay/fruit.dart';
 
 class HttpService {
-  // Đổi localhost thành IP cụ thể nếu chạy máy thật.
-  // Nếu chạy máy ảo Android thì dùng 10.0.2.2, iOS thì dùng localhost
-static const String baseUrl = "http://localhost:5126/api";
+  // IP Local máy bạn, nhớ bật Backend C# trước nhé
+  static const String baseUrl = 'http://localhost:5126/api';
 
-  // Hàm static để gọi thẳng không cần new HttpService()
-  static Future<List<Fruit>> getRecommendations(int id) async {
-    final url = Uri.parse('$baseUrl/products/recommend/$id');
-
+  // Lấy toàn bộ 39 trái cây
+  static Future<List<Fruit>> getAllProducts() async {
     try {
-      print("Đang gọi API: $url"); // Log để debug
-      final response = await http.get(url);
-
+      final response = await http.get(Uri.parse('$baseUrl/Products'));
       if (response.statusCode == 200) {
-        // Parse dữ liệu JSON trả về thành List<Fruit>
         List<dynamic> body = jsonDecode(response.body);
-        List<Fruit> fruits = body
-            .map((dynamic item) => Fruit.fromJson(item))
-            .toList();
-        return fruits;
+        // Map data mới vào model Fruit mới
+        return body.map((dynamic item) => Fruit.fromJson(item)).toList();
       } else {
-        print("Lỗi server: ${response.statusCode}");
-        return []; // Trả về rỗng nếu lỗi
+        return [];
       }
     } catch (e) {
-      print("Lỗi kết nối: $e");
-      return []; // Trả về rỗng nếu exception
+      print("Lỗi call API GetAll: $e");
+      return [];
+    }
+  }
+
+  // Lấy Gợi ý AI (đã fix C# trả về % giống nhau)
+  static Future<List<Fruit>> getRecommendations(int id) async {
+    try {
+      // Gọi API recommend đã fix lỗi K-NN
+      final response = await http.get(
+        Uri.parse('$baseUrl/Products/recommend/$id'),
+      );
+      if (response.statusCode == 200) {
+        List<dynamic> body = jsonDecode(response.body);
+        // Map data mới, trong này sẽ có similarityScore
+        return body.map((dynamic item) => Fruit.fromJson(item)).toList();
+      } else {
+        return [];
+      }
+    } catch (e) {
+      print("Lỗi call API Recommend: $e");
+      return [];
     }
   }
 }

@@ -1,10 +1,10 @@
-using Microsoft.AspNetCore.Mvc;          // Cần cho [Route], [ApiController], ControllerBase
-using Microsoft.EntityFrameworkCore;     // Cần cho ToListAsync(), Where()
-using System.Collections.Generic;        // Cần cho List<>
-using System.Linq;                       // Cần cho Select()
-using System.Threading.Tasks;            // Cần cho async Task
-using System;                            // Cần cho Math.Sqrt, Console.WriteLine
-using FruitShopBackend;                  // Cần cho AppDbContext (QUAN TRỌNG)
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System;
+using FruitShopBackend;
 
 namespace FruitShopBackend.Controllers
 {
@@ -19,42 +19,52 @@ namespace FruitShopBackend.Controllers
             _context = context;
         }
 
-        // API lấy gợi ý: GET api/products/recommend/1
+        // --- HÀM MỚI BỔ SUNG: LẤY TẤT CẢ TRÁI CÂY CHO TRANG CHỦ ---
+        [HttpGet]
+        public async Task<IActionResult> GetAllProducts()
+        {
+            var products = await _context.Products.ToListAsync();
+            return Ok(products);
+        }
+
+        // --- HÀM GỢI Ý K-NN (Đã fix công thức và xuất đủ dữ liệu mới) ---
         [HttpGet("recommend/{id}")]
         public async Task<IActionResult> GetRecommendations(int id)
         {
-            // --- LOG DEBUG ---
-            Console.WriteLine($"---> [DEBUG] Đang nhận yêu cầu tìm ID: {id}");
-
-            // 1. Lấy thông tin sản phẩm gốc
             var target = await _context.Products.FindAsync(id);
-            
-            if (target == null) 
-            {
-                Console.WriteLine($"---> [DEBUG] LỖI: Không tìm thấy sản phẩm ID {id}");
-                return NotFound();
-            }
+            if (target == null) return NotFound();
 
-            Console.WriteLine($"---> [DEBUG] Tìm thấy: {target.Name}. Đang tính toán...");
+            var allProducts = await _context.Products.Where(p => p.Id != id).ToListAsync();
 
-            // 2. Lấy danh sách các sản phẩm khác (trừ chính nó)
-            var allProducts = await _context.Products
-                                            .Where(p => p.Id != id)
-                                            .ToListAsync();
-
-            // 3. Tính toán khoảng cách (Euclidean Distance)
             var recommendations = allProducts.Select(p => new 
             {
                 Product = p,
+                // Tính khoảng cách Euclidean dựa trên 3 thông số: Đường, pH, Chất xơ
                 Distance = Math.Sqrt(
-                    Math.Pow(p.Sweetness - target.Sweetness, 2) +
-                    Math.Pow(p.Sourness - target.Sourness, 2) +
-                    Math.Pow(p.Crunchiness - target.Crunchiness, 2)
+                    Math.Pow(p.SugarG - target.SugarG, 2) +
+                    Math.Pow(p.AcidityPH - target.AcidityPH, 2) +
+                    Math.Pow(p.FiberGPer100g - target.FiberGPer100g, 2)
                 )
             })
-            .OrderBy(x => x.Distance) // Sắp xếp từ giống nhất -> khác nhất
-            .Take(3) // Lấy 3 món
-            .Select(x => x.Product)
+            .OrderBy(x => x.Distance)
+            .Take(3)
+            .Select(x => new {
+                // Trả về đủ các field cho Flutter đọc
+                id = x.Product.Id,
+                name = x.Product.Name,
+                price = x.Product.Price,
+                imageUrl = x.Product.ImageUrl,
+                sugarG = x.Product.SugarG,
+                calories = x.Product.Calories,
+                acidityPH = x.Product.AcidityPH,
+                season = x.Product.Season,
+                topVitamin = x.Product.TopVitamin,
+                topMineral = x.Product.TopMineral,
+                waterPercent = x.Product.WaterPercent,
+                fiberGPer100g = x.Product.FiberGPer100g,
+                tasteProfile = x.Product.TasteProfile,
+                similarityScore = Math.Round(Math.Max(0, 100 - (x.Distance * 3)), 1) 
+            })
             .ToList();
 
             return Ok(recommendations);

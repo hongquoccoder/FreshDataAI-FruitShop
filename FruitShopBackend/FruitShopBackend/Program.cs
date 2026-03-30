@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Kết nối Database
-var connectionString = "Host=localhost;Port=5432;Database=fruit;Username=tranbaonguyen;Pooling=true";
+var connectionString = "Host=localhost;Port=5432;Database=postgres;Username=postgres;Pooling=true;Password=123456";
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
 
